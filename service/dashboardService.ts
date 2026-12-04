@@ -8,6 +8,13 @@ const normalizeBaseUrl = (value?: string) => {
 
 export const API = normalizeBaseUrl(process.env.NEXT_PUBLIC_API_URL);
 
+// On the server (build and page rendering), give up on the API after 8s so an unreachable
+// backend can't stall the build; the page renders without that data and the browser fetches it.
+// Browser requests (uploads, checkout) keep axios's default of no timeout.
+if (typeof window === "undefined") {
+  axios.defaults.timeout = 8000;
+}
+
 // Banners
 export const fetchBanners = async () => {
   const res = await axios.get(`${API}/api/v1/user/get-all-banners`);

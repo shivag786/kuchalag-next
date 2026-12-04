@@ -49,7 +49,11 @@ type Lookup<T> = { status: "ok"; data: T } | { status: "missing" } | { status: "
 
 async function getJson<T>(path: string): Promise<Lookup<T>> {
   try {
-    const res = await fetch(`${API}/api/v1/user/${path}`, { next: { revalidate: REVALIDATE } });
+    // Give up after 8s so an unreachable backend can't stall the build or a page
+    const res = await fetch(`${API}/api/v1/user/${path}`, {
+      next: { revalidate: REVALIDATE },
+      signal: AbortSignal.timeout(8000),
+    });
     if (res.status === 404) return { status: "missing" };
     if (!res.ok) return { status: "error" };
     const json = await res.json();
