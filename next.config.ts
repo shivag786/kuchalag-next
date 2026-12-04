@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   images: {
-  remotePatterns: [
+    remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'dpd52zzi6t5tf.cloudfront.net',
+        protocol: "https",
+        hostname: "dpd52zzi6t5tf.cloudfront.net",
       },
     ],
   },
